@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register - Roomify</title>
+  <link rel="icon" href="images/logo.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Base & Layout */
+    body.register-bg {
+      background: #0a2342;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #102e59;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 8px rgba(10,35,66,0.08);
+      z-index: 10;
+    }
+
+    .navbar__logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .navbar__socials {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .navbar .social-icon {
+      width: 32px;
+      height: 32px;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(10,35,66,0.10);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+      text-decoration: none;
+    }
+
+    .navbar .social-icon:hover {
+      transform: scale(1.11);
+      box-shadow: 0 2px 8px rgba(79,195,247,0.18);
+      background: #f0f4fa;
+    }
+
+    .navbar .social-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .register-container {
+      background: rgba(16,46,89,0.92);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 40px rgba(10,35,66,0.18);
+      overflow: hidden;
+      border: 1px solid rgba(79,195,247,0.1);
+      margin-top: 2rem;
+    }
+    .register-header {
+      background: linear-gradient(135deg, #102e59, #19376d);
+      padding: 2.8rem 2rem;
+      color: #fff;
+      text-align: center;
+    }
+    .register-header .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.2rem auto;
+      background: rgba(255,255,255,0.2);
+      border-radius: 1.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      transition: background-color 0.3s ease;
+    }
+    .register-header .logo:hover {
+      background: #fff;
+    }
+    .register-header .logo svg {
+      width: 36px;
+      height: 36px;
+      fill: #4fc3f7;
+      transition: fill 0.3s ease;
+    }
+    .register-header .logo:hover svg {
+      fill: #039be5;
+    }
+    .register-header h1 {
+      font-size: 2rem;
+      margin: 0 0 0.3rem 0;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .register-header p {
+      margin: 0;
+      font-weight: 400;
+      font-size: 1rem;
+      opacity: 0.9;
+      letter-spacing: 0.3px;
+    }
+
+    /* Form */
+    form.register-form {
+      padding: 2.5rem 2.3rem 3rem 2.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+    }
+    label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 1.1rem;
+      font-size: 1rem;
+      border: 1.6px solid rgba(79,195,247,0.3);
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      outline-offset: 2px;
+      outline-color: transparent;
+      box-sizing: border-box;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #4fc3f7;
+      box-shadow: 0 0 8px 3px rgba(79,195,247,0.3);
+      background: rgba(255,255,255,0.15);
+      outline-color: #4fc3f7;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Role radios */
+    .role-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.3rem;
+    }
+    .role-group label {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .role-group input[type="radio"] {
+      accent-color: #4fc3f7;
+      width: 1.2em;
+      height: 1.2em;
+      cursor: pointer;
+    }
+
+    /* Terms */
+    .terms {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: #fff;
+      user-select: none;
+      margin-top: 0.8rem;
+    }
+    .terms input[type="checkbox"] {
+      accent-color: #4fc3f7;
+      width: 1.2em;
+      height: 1.2em;
+      cursor: pointer;
+    }
+    .terms a {
+      color: #4fc3f7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .terms a:hover {
+      text-decoration: underline;
+    }
+
+    /* Submit button */
+    .register-btn {
+      background: #4fc3f7;
+      border: none;
+      border-radius: 1.5rem;
+      color: #0a2342;
+      font-weight: 800;
+      font-size: 1.18rem;
+      padding: 1rem 0;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(79,195,247,0.35);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+      letter-spacing: 0.5px;
+      user-select: none;
+      margin-top: 1rem;
+    }
+    .register-btn:hover {
+      background: #039be5;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(79,195,247,0.55);
+      transform: scale(1.05);
+    }
+
+    /* Error messages */
+    .error {
+      color: #e74c3c;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 1.3em;
+    }
+
+    /* Login link */
+    .register-login-link {
+      margin: 1.6rem 0 2rem 0;
+      font-size: 1rem;
+      text-align: center;
+      color: #cfd8dc;
+    }
+    .register-login-link a {
+      color: #4fc3f7;
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 0.35rem;
+      transition: color 0.3s ease;
+    }
+    .register-login-link a:hover {
+      color: #289de0;
+      text-decoration: underline;
+    }
+
+    /* Back home link */
+    .back-home {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-home a {
+      color: #4fc3f7;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .back-home a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 1rem;
+      }
+
+      .navbar__logo {
+        font-size: 1.5rem;
+      }
+
+      .navbar__socials {
+        gap: 0.5rem;
+      }
+
+      .navbar .social-icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .navbar .social-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .register-container {
+        max-width: 100%;
+        border-radius: 1.2rem;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        margin-top: 1rem;
+      }
+      .register-header h1 {
+        font-size: 1.6rem;
+      }
+      form.register-form {
+        padding: 2rem 1.8rem 2.5rem 1.8rem;
+        gap: 1rem;
+      }
+      .register-btn {
+        font-size: 1.1rem;
+        padding: 0.85rem 0;
+      }
+    }
+  </style>
+</head>
+  <body class="register-bg">
+    <nav class="navbar">
+      <div class="navbar__logo">Roomify</div>
+      <div class="navbar__socials">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#1877F3"/><path d="M15.36 8.26h-1.36V7.5c0-.33.22-.41.37-.41h.97V5.13l-1.34-.01c-1.49 0-2.03 1.12-2.03 2.03v1.11H10v2.01h1.97V18h2.03v-5.73h1.36l.2-2.01z" fill="#fff"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#E4405F"/><path d="M12 8.4A3.6 3.6 0 1 0 12 15.6 3.6 3.6 0 0 0 12 8.4zm0 5.9a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6zm4.5-6.1a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0z" fill="#fff"/><path d="M17.6 6.4A3.6 3.6 0 0 0 14 3H10A3.6 3.6 0 0 0 6.4 6.4v4A3.6 3.6 0 0 0 10 17h4a3.6 3.6 0 0 0 3.6-3.6v-4zm-1.2 7.2A2.4 2.4 0 0 1 14 16.4h-4A2.4 2.4 0 0 1 6.4 13.6v-4A2.4 2.4 0 0 1 10 7.6h4a2.4 2.4 0 0 1 2.4 2.4v4z" fill="#fff"/></svg>
+        </a>
+        <a href="https://shuvodas.netlify.app" target="_blank" aria-label="Website" class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#4fc3f7"/><path d="M12 6a6 6 0 1 0 0 12A6 6 0 0 0 12 6zm0 10.2A4.2 4.2 0 1 1 12 7.8a4.2 4.2 0 0 1 0 8.4zm0-7.2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="#fff"/></svg>
+        </a>
+        <a href="mailto:info@easybook.com" aria-label="Gmail" class="social-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#EA4335"/><path d="M6 8.5v7c0 .28.22.5.5.5h10c.28 0 .5-.22.5-.5v-7l-5.5 4.5L6 8.5z" fill="#fff"/><path d="M18 7.5c0-.28-.22-.5-.5-.5h-11c-.28 0-.5.22-.5.5v.7l6 4.9 6-4.9v-.7z" fill="#fff"/></svg>
+        </a>
+      </div>
+    </nav>
+    <br><br>
+    <div class="register-container">
+    <div class="register-header">
+      <div class="logo" aria-label="RoomMatch logo" role="img">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="4" y="8" width="24" height="16" rx="5" fill="white" />
+          <rect x="10" y="14" width="12" height="4" rx="2" fill="#1e90ff" />
+        </svg>
+      </div>
+      <h1>Welcome to Roomify</h1>
+      <p>Find your perfect roommate and room. Join a community of students making living easier, together.</p>
+    </div>
+
+    <form class="register-form" id="registerForm" autocomplete="off" novalidate>
+      <div>
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" required />
+        <span class="error" id="error-fullname"></span>
+      </div>
+      <div>
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required />
+        <span class="error" id="error-email"></span>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="6" />
+        <span class="error" id="error-password"></span>
+      </div>
+      <div>
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" />
+        <span class="error" id="error-confirmPassword"></span>
+      </div>
+      <div class="role-group" role="radiogroup" aria-label="Select your role">
+        <label><input type="radio" name="role" value="need_room" required /> I need a room</label>
+        <label><input type="radio" name="role" value="have_room" required /> I have a room and need a roommate</label>
+      </div>
+      <span class="error" id="error-role"></span>
+
+      <div class="terms">
+        <input type="checkbox" id="terms" name="terms" required />
+        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+      </div>
+      <span class="error" id="error-terms"></span>
+
+      <button type="submit" class="register-btn">Create Account</button>
+    </form>
+
+    <div class="register-login-link">
+      Already have an account? <a href="login.html">Sign in here</a>
+    </div>
+
+    <div class="back-home">
+      <a href="index.html">&larr; Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').onsubmit = function(e) {
+      e.preventDefault();
+      let valid = true;
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+      
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const role = document.querySelector('input[name="role"]:checked');
+      const terms = document.getElementById('terms').checked;
+
+      // Full Name validation
+      if (!fullname) {
+        document.getElementById('error-fullname').textContent = 'Full name is required.';
+        valid = false;
+      }
+
+      // Email validation
+      if (!email) {
+        document.getElementById('error-email').textContent = 'Email is required.';
+        valid = false;
+      } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+        document.getElementById('error-email').textContent = 'Enter a valid email.';
+        valid = false;
+      }
+
+      // Password validation
+      if (!password) {
+        document.getElementById('error-password').textContent = 'Password is required.';
+        valid = false;
+      } else if (password.length < 6) {
+        document.getElementById('error-password').textContent = 'Password must be at least 6 characters.';
+        valid = false;
+      }
+
+      // Confirm Password validation
+      if (!confirmPassword) {
+        document.getElementById('error-confirmPassword').textContent = 'Please confirm your password.';
+        valid = false;
+      } else if (password !== confirmPassword) {
+        document.getElementById('error-confirmPassword').textContent = 'Passwords do not match.';
+        valid = false;
+      }
+
+      // Role validation
+      if (!role) {
+        document.getElementById('error-role').textContent = 'Please select a role.';
+        valid = false;
+      }
+
+      // Terms validation
+      if (!terms) {
+        document.getElementById('error-terms').textContent = 'You must agree to the Terms and Privacy Policy.';
+        valid = false;
+      }
+
+             if (valid) {
+         alert('Registration successful! Redirecting to dashboard...');
+         setTimeout(() => {
+           window.location.href = 'dashboard.html';
+         }, 1000);
+       }
+    };
+  </script>
+</body>
+</html>

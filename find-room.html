@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Rooms - Roomify</title>
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:#0a2342;
+            min-height: 100vh;
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+       
+        /* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #102e59;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(10,35,66,0.08);
+    z-index: 10;
+}
+
+.navbar__logo {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.navbar__menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: max-height 0.3s;
+}
+
+.nav-link {
+    color: #cfd8dc;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #4fc3f7;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid #4fc3f7;
+    color: #4fc3f7;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+}
+
+.navbar__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 1rem;
+    z-index: 20;
+}
+
+.navbar__toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #4fc3f7;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Responsive styles */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 1rem;
+    }
+    .navbar__toggle {
+        display: flex;
+    }
+    .navbar__menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #102e59;
+        flex-direction: column;
+        gap: 0;
+        display: none;
+        box-shadow: 0 2px 8px rgba(10,35,66,0.08);
+        max-height: 0;
+        overflow: hidden;
+    }
+    .navbar__menu.active {
+        display: flex;
+        max-height: 400px;
+        padding-bottom: 1rem;
+    }
+    .navbar__menu .nav-link {
+        padding: 1rem 2rem;
+        border-bottom: 1px solid rgba(79,195,247,0.1);
+        width: 100%;
+    }
+    .user-menu {
+        position: static;
+        padding: 1rem 0;
+        background: none;
+        box-shadow: none;
+    }
+}
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: #764ba2;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .search-form {
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .budget-input {
+            position: relative;
+        }
+
+        .budget-input::before {
+            content: '৳';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1.1rem;
+            z-index: 1;
+        }
+
+        .budget-input input {
+            padding-left: 40px;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .search-btn:active {
+            transform: translateY(0);
+        }
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .results h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-item h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .result-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .logo h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* New styles for dashboard-like results section */
+.results-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.listing-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.listing-image {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.listing-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.listing-location, .listing-price {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.contact-btn {
+    background: #4fc3f7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contact-btn:hover {
+    background: #3bb8e4;
+}
+.footer {
+      background-color: #08080d; /* Dark background */
+      color: #ECF0F1;            /* Light text */
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer h2 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #BDC3C7; /* Slightly softer text */
+    }
+
+    .footer .footer-links {
+      margin-top: 20px;
+    }
+
+    .footer .footer-links a {
+      color: #34495e; /* Link color */
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .footer .footer-links a:hover {
+      color: #ECF0F1;
+    }
+
+    .footer .social-icons {
+      margin-top: 20px;
+    }
+
+    .footer .social-icons a {
+      display: inline-block;
+      margin: 0 10px;
+      color: #ECF0F1;
+      font-size: 20px;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .footer .social-icons a:hover {
+      transform: scale(1.2);
+      color: #34495e;
+    }
+    </style>
+</head>
+<body>
+    <!-- Place this code at the top of your <body> (replace any existing navbar) -->
+<nav class="navbar">
+    <div class="navbar__logo">Roomify</div>
+    <button class="navbar__toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="navbar__menu">
+        <a href="dashboard.html" class="nav-link">Home</a>
+        <a href="find-room.html" class="nav-link active">Find Rooms</a>
+    </div>
+    <div class="user-menu">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</nav>
+<!-- ...existing code... -->
+    <div class="container">
+        <div class="logo">
+            <h1> Roomify Lite</h1>
+            <p>Find Your Perfect Rooms in Bangladesh</p>
+        </div>
+
+        <form class="search-form" id="searchForm">
+            <div class="form-group">
+                <label for="division">Select Division</label>
+                <select id="division" required>
+                    <option value="">Choose a division...</option>
+                    <option value="dhaka">Dhaka</option>
+                    <option value="chattogram">Chattogram</option>
+                    <option value="sylhet">Sylhet</option>
+                    <option value="rajshahi">Rajshahi</option>
+                    <option value="khulna">Khulna</option>
+                    <option value="barishal">Barishal</option>
+                    <option value="rangpur">Rangpur</option>
+                    <option value="mymensingh">Mymensingh</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="area">Select Area</label>
+                <select id="area" required disabled>
+                    <option value="">First select a division...</option>
+                </select>
+            </div>
+
+            <button type="submit" class="search-btn">Find Rooms</button>
+        </form>
+
+        <div class="loading" id="loading">
+            Finding rooms in your area...
+        </div>
+
+        <!-- Add this outside your search form container -->
+<div class="available-rooms-section" id="availableRoomsSection">
+    <h3 class="results-title">Available Rooms</h3>
+    <div class="results-grid" id="availableRoomsGrid"></div>
+</div>
+
+<div class="results" id="results" style="display:none;">
+    <h3 class="results-title">Search Results</h3>
+    <div class="results-grid" id="resultsGrid"></div>
+</div>
+    </div>
+    <br>
+    <br><br>
+   
+    <script>
+        // Toggle navbar menu on mobile
+document.querySelector('.navbar__toggle').addEventListener('click', function() {
+    document.querySelector('.navbar__menu').classList.toggle('active');
+});
+
+// Example logout function
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        window.location.href = 'index.html';
+    }
+}
+        // Area data for each division
+        const areaData = {
+            dhaka: [
+                'Dhanmondi', 'Banani', 'Gulshan', 'Mirpur', 'Old Dhaka', 
+                'Uttara', 'Mohammadpur', 'Lalmatia', 'Shahbagh', 'Ramna'
+            ],
+            chattogram: [
+                'Agrabad', 'Nasirabad', 'Halishahar', 'Patenga', 'Foy\'s Lake',
+                'Pahartali', 'Chandgaon', 'Bakalia', 'Double Mooring', 'Kotwali'
+            ],
+            sylhet: [
+                'Zindabazar', 'Bondor', 'Subhanighat', 'Tilagor', 'Mirabazar',
+                'Airport Road', 'Zakigonj', 'Beanibazar', 'Golapgonj', 'Kanaighat'
+            ],
+            rajshahi: [
+                'Shaheb Bazar', 'Kazla', 'Motihar', 'Alupotti', 'Binodpur',
+                'Katakhali', 'Godagari', 'Durgapur', 'Bagha', 'Charghat'
+            ],
+            khulna: [
+                'Khalishpur', 'Boyra', 'Sonadanga', 'Fulbarigate', 'Khalishpur',
+                'Daulatpur', 'Aranghata', 'Phultala', 'Dumuria', 'Batiaghata'
+            ],
+            barishal: [
+                'Sadar Road', 'Chandpura', 'Kashipur', 'Rupatali', 'Nathullabad',
+                'Bakerganj', 'Gournadi', 'Agailjhara', 'Babuganj', 'Banaripara'
+            ],
+            rangpur: [
+                'Station Road', 'College Road', 'Medical Road', 'Kachari Bazar',
+                'Tampatty', 'Mithapukur', 'Gangachara', 'Kaunia', 'Pirgachha', 'Pirganj'
+            ],
+            mymensingh: [
+                'Notun Bazar', 'Chorpara', 'Shambhuganj', 'Biddyaganj', 'Kewatkhali',
+                'Trishal', 'Gafargaon', 'Ishwarganj', 'Nandail', 'Gouripur'
+            ]
+        };
+
+        // Mock room data
+        const mockRooms = [
+            { name: 'Cozy Studio Apartment', area: 'Dhanmondi', price: 25000, type: 'Studio' },
+            { name: 'Modern 2BR Flat', area: 'Gulshan', price: 45000, type: '2 Bedroom' },
+            { name: 'Budget Single Room', area: 'Mirpur', price: 12000, type: 'Single Room' },
+            { name: 'Luxury Penthouse', area: 'Banani', price: 80000, type: 'Penthouse' },
+            { name: 'Family Apartment', area: 'Uttara', price: 35000, type: '3 Bedroom' }
+        ];
+
+        // DOM elements
+        const divisionSelect = document.getElementById('division');
+        const areaSelect = document.getElementById('area');
+        const searchForm = document.getElementById('searchForm');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const resultsList = document.getElementById('resultsList');
+        const resultsGrid = document.getElementById('resultsGrid');
+        const availableRoomsGrid = document.getElementById('availableRoomsGrid');
+
+        // Update area dropdown when division changes
+        divisionSelect.addEventListener('change', function() {
+            const selectedDivision = this.value;
+            areaSelect.innerHTML = '<option value="">Choose an area...</option>';
+            areaSelect.disabled = !selectedDivision;
+
+            if (selectedDivision && areaData[selectedDivision]) {
+                areaData[selectedDivision].forEach(area => {
+                    const option = document.createElement('option');
+                    option.value = area.toLowerCase();
+                    option.textContent = area;
+                    areaSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Handle form submission
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const division = divisionSelect.value;
+            const area = areaSelect.value;
+
+            if (!division || !area) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+            results.style.display = 'none';
+
+            // Simulate search delay
+            setTimeout(() => {
+                performSearch(division, area);
+            }, 2000);
+        });
+
+        function performSearch(division, area) {
+            loading.style.display = 'none';
+
+            // Get posted rooms from localStorage
+            const postedRooms = JSON.parse(localStorage.getItem('postedRooms') || '[]');
+            // Combine mockRooms and postedRooms
+            const allRooms = [...mockRooms, ...postedRooms];
+
+            // Filter by division and area
+            const filteredRooms = allRooms.filter(room =>
+                (room.division ? room.division.toLowerCase() : division) === division &&
+                room.area.toLowerCase() === area.toLowerCase()
+            );
+
+            if (filteredRooms.length > 0) {
+                resultsGrid.innerHTML = '';
+                filteredRooms.forEach(room => {
+                    const roomElement = document.createElement('div');
+                    roomElement.className = 'listing-card';
+                    roomElement.innerHTML = `
+                        <div class="listing-image">🏠</div>
+                        <h3 class="listing-title">${room.roomTitle || room.name}</h3>
+                        <p class="listing-location">📍 ${room.area} ${room.type ? '• ' + room.type : ''}</p>
+                        <p class="listing-price">💰 ${room.rent ? '৳' + room.rent : (room.price ? '৳' + room.price : '')}/month</p>
+                        <div class="result-actions">
+                            <button class="contact-btn" onclick="contactOwner('${room.contactName || room.name}', '${room.contactPhone || ''}', '${room.rent || room.price || ''}')">📞 Contact</button>
+                        </div>
+                    `;
+                    resultsGrid.appendChild(roomElement);
+                });
+                results.style.display = 'block';
+            } else {
+                resultsGrid.innerHTML = '<p>No rooms found in this area. Try a different area.</p>';
+                results.style.display = 'block';
+            }
+        }
+
+        // Add this function to your <script> if not present
+function contactOwner(name, phone, price) {
+    alert(`Contacting owner for: ${name}\nPhone: ${phone ? phone : 'Not provided'}\nPrice: ৳${price}/month`);
+}
+    </script>
+
+    
+</body>
+</html>

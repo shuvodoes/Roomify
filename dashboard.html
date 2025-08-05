@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roomify - Home</title>
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a2342;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #102e59;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(10,35,66,0.08);
+            z-index: 10;
+        }
+
+        .navbar__logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none; /* Remove underline */
+  color: white;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.logo img {
+  height: 40px;       /* Logo image height */
+  width: auto;
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* subtle shadow */
+  margin-right: 10px; /* Space between image and text */
+  transition: transform 0.3s ease;
+}
+
+.logo:hover img {
+  transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.logo-text {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 2px;
+  user-select: none; /* Prevent text selection */
+}
+.navbar__logo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+        /* Find Room Section Styles */
+        .find-room-section {
+            background: rgba(16,46,89,0.92);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(79,195,247,0.1);
+        }
+
+        .find-room-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #4fc3f7;
+        }
+
+        .find-room-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #cfd8dc;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-select, .form-input, select {
+            padding: 12px 16px;
+            border: 2px solid rgba(79,195,247,0.3);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            color: #0f0f0f;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus, .form-input:focus, select:focus {
+            outline: none;
+            border-color: #4fc3f7;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-select:disabled, select:disabled {
+            background: #e1e5e9;
+            color: #bfc9d1;
+            opacity: 0.7;
+        }
+
+        .budget-input-wrapper {
+            position: relative;
+        }
+
+        .budget-input-wrapper::before {
+            content: '৳';
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4fc3f7;
+            font-weight: 600;
+            font-size: 1.1rem;
+            z-index: 1;
+        }
+
+        .budget-input {
+            padding-left: 40px !important;
+        }
+
+        .find-room-btn {
+            background: #4fc3f7;
+            color: #0a2342;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .find-room-btn:hover {
+            background: #039be5;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .search-results {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .results-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #4fc3f7;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .result-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(79,195,247,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .result-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .result-location {
+            color: #4fc3f7;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-price {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4fc3f7;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-description {
+            color: #cfd8dc;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .result-tag {
+            background: rgba(79,195,247,0.2);
+            color: #4fc3f7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-btn {
+            background: #4fc3f7;
+            color: #0a2342;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .contact-btn:hover {
+            background: #039be5;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .contact-btn.secondary {
+            background: rgba(79,195,247,0.2);
+            color: #4fc3f7;
+            border: 1px solid #4fc3f7;
+        }
+
+        .contact-btn.secondary:hover {
+            background: #4fc3f7;
+            color: #0a2342;
+        }
+
+        .navbar__menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #cfd8dc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #4fc3f7;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #4fc3f7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #0a2342;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #4fc3f7;
+            color: #4fc3f7;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #4fc3f7;
+            color: #0a2342;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #4fc3f7;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.2rem;
+            color: #cfd8dc;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: rgba(16,46,89,0.92);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(79,195,247,0.1);
+        }
+
+        .search-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            padding: 12px 16px;
+            border: 2px solid rgba(79,195,247,0.3);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4fc3f7;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-btn {
+            background: #4fc3f7;
+            color: #0a2342;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #039be5;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .action-card {
+            background: rgba(16,46,89,0.92);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(79,195,247,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(79,195,247,0.2);
+        }
+
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-description {
+            color: #cfd8dc;
+            font-size: 0.9rem;
+        }
+
+        /* Listings Section */
+        .listings-section {
+            background: rgba(16,46,89,0.92);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(79,195,247,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .view-all-btn {
+            background: none;
+            border: 1px solid #4fc3f7;
+            color: #4fc3f7;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-btn:hover {
+            background: #4fc3f7;
+            color: #0a2342;
+        }
+
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .listing-card {
+            
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid rgba(79,195,247,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #4fc3f7, #039be5);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .listing-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-location {
+            color: #4fc3f7;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4fc3f7;
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-description {
+            color: #cfd8dc;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .listing-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(79,195,247,0.2);
+            color: #4fc3f7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar__toggle {
+                display: flex;
+            }
+
+            .navbar__menu {
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: #102e59;
+                flex-direction: column;
+                gap: 0;
+                display: none;
+                box-shadow: 0 2px 8px rgba(10,35,66,0.08);
+            }
+
+            .navbar__menu.active {
+                display: flex;
+            }
+
+            .navbar__menu .nav-link {
+                padding: 1rem 2rem;
+                border-bottom: 1px solid rgba(79,195,247,0.1);
+            }
+
+            .user-menu {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: #102e59;
+                padding: 1rem 2rem;
+                border-radius: 0 0 0 16px;
+                box-shadow: 0 2px 8px rgba(10,35,66,0.08);
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .dashboard-title {
+                font-size: 2rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .find-room-form {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .listings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .navbar__toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 1rem;
+            z-index: 20;
+        }
+
+        .navbar__toggle span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: #4fc3f7;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+    
+    .footer {
+      background-color: #08080d; /* Dark background */
+      color: #ECF0F1;            /* Light text */
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer h2 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #BDC3C7; /* Slightly softer text */
+    }
+
+    .footer .footer-links {
+      margin-top: 20px;
+    }
+
+    .footer .footer-links a {
+      color: #34495e; /* Link color */
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .footer .footer-links a:hover {
+      color: #ECF0F1;
+    }
+
+    .footer .social-icons {
+      margin-top: 20px;
+    }
+
+    .footer .social-icons a {
+      display: inline-block;
+      margin: 0 10px;
+      color: #ECF0F1;
+      font-size: 20px;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .footer .social-icons a:hover {
+      transform: scale(1.2);
+      color: #34495e;
+    }
+    
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+       <a href="#" class="logo">
+    <img src="images/logo.png" alt="Website Logo" />
+    <span class="logo-text">Roomify</span>
+  </a>
+        <button class="navbar__toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="navbar__menu">
+            <a href="#" class="nav-link active">Home</a>
+            <a href="find-room.html" class="nav-link">Find Rooms</a>
+        </div>
+        <div class="user-menu">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Welcome to Roomify</h1>
+            <p class="dashboard-subtitle">Find your perfect roommate or room in Bangladesh</p>
+        </div>
+
+        <div class="find-room-section">
+            <h2 class="find-room-title">Find Roommates & Rooms</h2>
+            <form class="find-room-form" id="findRoomForm">
+                <div class="form-group">
+                    <label class="form-label" for="division">Select Division</label>
+                    <select class="form-select" id="division" required>
+                        <option value="">Choose a division...</option>
+                        <option value="dhaka">Dhaka</option>
+                        <option value="chattogram">Chattogram</option>
+                        <option value="sylhet">Sylhet</option>
+                        <option value="rajshahi">Rajshahi</option>
+                        <option value="khulna">Khulna</option>
+                        <option value="barishal">Barisal</option>
+                        <option value="rangpur">Rangpur</option>
+                        <option value="mymensingh">Mymensingh</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="area">Select Area</label>
+                    <select class="form-select" id="area" required disabled>
+                        <option value="">First select a division...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="rent">Monthly Rent (BDT)</label>
+                    <input type="number" class="form-input" id="rent" placeholder="Enter monthly rent" min="1000" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="find-room-btn">Find Rooms</button>
+                </div>
+            </form>
+            
+            <div class="search-results" id="searchResults">
+                <h3 class="results-title">Available Rooms</h3>
+                <div class="results-grid" id="resultsGrid"></div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-card" onclick="showPostRoom()">
+                <div class="action-icon">🏠</div>
+                <h3 class="action-title">Post Your Room</h3>
+                <p class="action-description">Have a room to share? Post it and find the perfect roommate.</p>
+            </div>
+            <div class="action-card" onclick="showMyPosts()">
+                <div class="action-icon">📋</div>
+                <h3 class="action-title">My Posts</h3>
+                <p class="action-description">Manage your room posts and view applications.</p>
+            </div>
+            <div class="action-card" onclick="showMessages()">
+                <div class="action-icon">💬</div>
+                <h3 class="action-title">Messages</h3>
+                <p class="action-description">Chat with potential roommates and room owners.</p>
+            </div>
+            <div class="action-card" onclick="showSupport()">
+                <div class="action-icon">❓</div>
+                <h3 class="action-title">Help & Support</h3>
+                <p class="action-description">Get help with room sharing and roommate finding.</p>
+            </div>
+        </div>
+
+        <div class="listings-section">
+            <div class="section-header">
+                <h2 class="section-title">Available Rooms</h2>
+                <button class="view-all-btn">View All</button>
+            </div>
+            <div class="listings-grid">
+                <div class="listing-card">
+                    <img class="listing-image" src="images/2.jpg" alt="">
+                    <h3 class="listing-title">Cozy Room in Dhanmondi</h3>
+                    <p class="listing-location">📍 Dhanmondi, Dhaka</p>
+                    <p class="listing-price">৳8,500/month</p>
+                    <p class="listing-description">Furnished room in a quiet apartment. Looking for a clean, respectful roommate. Utilities included.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Furnished</span>
+                        <span class="tag">Utilities Included</span>
+                        <span class="tag">Quiet Area</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactOwner('Cozy Room in Dhanmondi', 'Dhanmondi', 8500)">📞 Call Owner</button>
+                        <button class="contact-btn secondary" onclick="messageOwner('Cozy Room in Dhanmondi', 'Dhanmondi', 8500)">💬 Message</button>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">🏠</div>
+                    <h3 class="listing-title">Shared Room in Gulshan</h3>
+                    <p class="listing-location">📍 Gulshan, Dhaka</p>
+                    <p class="listing-price">৳6,200/month</p>
+                    <p class="listing-description">Shared room in a modern apartment. Perfect for students or young professionals. Near shopping and restaurants.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Shared Room</span>
+                        <span class="tag">Student Friendly</span>
+                        <span class="tag">Near Shopping</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactOwner('Shared Room in Gulshan', 'Gulshan', 6200)">📞 Call Owner</button>
+                        <button class="contact-btn secondary" onclick="messageOwner('Shared Room in Gulshan', 'Gulshan', 6200)">💬 Message</button>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">🏠</div>
+                    <h3 class="listing-title">Private Room in Mirpur</h3>
+                    <p class="listing-location">📍 Mirpur, Dhaka</p>
+                    <p class="listing-price">৳5,800/month</p>
+                    <p class="listing-description">Private room with attached bathroom. Looking for a working professional. Security deposit required.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Private Room</span>
+                        <span class="tag">Attached Bath</span>
+                        <span class="tag">Professional</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactOwner('Private Room in Mirpur', 'Mirpur', 5800)">📞 Call Owner</button>
+                        <button class="contact-btn secondary" onclick="messageOwner('Private Room in Mirpur', 'Mirpur', 5800)">💬 Message</button>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <img  class="listing-image" src="images/1.jpg" alt="">
+                    <h3 class="listing-title">Modern 2BR Flat</h3>
+                    <p class="listing-location">📍 Gulshan, Dhaka</p>
+                    <p class="listing-price">৳45,000/month</p>
+                    <p class="listing-description">Spacious 2 bedroom flat with modern amenities. Ideal for families or professionals.</p>
+                    <div class="listing-tags">
+                        <span class="tag">2 Bedroom</span>
+                        <span class="tag">Modern</span>
+                        <span class="tag">Family Friendly</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactOwner('Modern 2BR Flat', 'Gulshan', 45000)">📞 Call Owner</button>
+                        <button class="contact-btn secondary" onclick="messageOwner('Modern 2BR Flat', 'Gulshan', 45000)">💬 Message</button>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">🏠</div>
+                    <h3 class="listing-title">Luxury Penthouse</h3>
+                    <p class="listing-location">📍 Banani, Dhaka</p>
+                    <p class="listing-price">৳80,000/month</p>
+                    <p class="listing-description">Luxury penthouse with rooftop access and city views. Premium facilities included.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Penthouse</span>
+                        <span class="tag">Luxury</span>
+                        <span class="tag">Rooftop</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactOwner('Luxury Penthouse', 'Banani', 80000)">📞 Call Owner</button>
+                        <button class="contact-btn secondary" onclick="messageOwner('Luxury Penthouse', 'Banani', 80000)">💬 Message</button>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="listings-section">
+            <div class="section-header">
+                <h2 class="section-title">Roommates Looking for Rooms</h2>
+                <button class="view-all-btn">View All</button>
+            </div>
+            <div class="listings-grid">
+                <div class="listing-card">
+                    <div class="listing-image">👤</div>
+                    <h3 class="listing-title">Sarah, 24 - Graduate Student</h3>
+                    <p class="listing-location">📍 Looking in: Dhanmondi, Gulshan</p>
+                    <p class="listing-price">Budget: ৳7,000-9,000/month</p>
+                    <p class="listing-description">Graduate student looking for a quiet roommate. I'm clean, respectful, and focused on my studies.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Student</span>
+                        <span class="tag">Quiet</span>
+                        <span class="tag">Clean</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactRoommate('Sarah', 'Graduate Student', 'Dhanmondi, Gulshan', '7000-9000')">📞 Call Sarah</button>
+                        <button class="contact-btn secondary" onclick="messageRoommate('Sarah', 'Graduate Student', 'Dhanmondi, Gulshan', '7000-9000')">💬 Message</button>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">👤</div>
+                    <h3 class="listing-title">Mike, 26 - Software Developer</h3>
+                    <p class="listing-location">📍 Looking in: Banani, Gulshan</p>
+                    <p class="listing-price">Budget: ৳10,000-13,000/month</p>
+                    <p class="listing-description">Working professional seeking a roommate. I work from home sometimes and enjoy a clean, organized space.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Professional</span>
+                        <span class="tag">Remote Work</span>
+                        <span class="tag">Organized</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactRoommate('Mike', 'Software Developer', 'Banani, Gulshan', '10000-13000')">📞 Call Mike</button>
+                        <button class="contact-btn secondary" onclick="messageRoommate('Mike', 'Software Developer', 'Banani, Gulshan', '10000-13000')">💬 Message</button>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">👤</div>
+                    <h3 class="listing-title">Emma, 22 - Recent Graduate</h3>
+                    <p class="listing-location">📍 Looking in: Any Area</p>
+                    <p class="listing-price">Budget: ৳5,000-7,000/month</p>
+                    <p class="listing-description">Recent graduate starting my first job. Looking for an affordable place with friendly roommates.</p>
+                    <div class="listing-tags">
+                        <span class="tag">Graduate</span>
+                        <span class="tag">Friendly</span>
+                        <span class="tag">Budget</span>
+                    </div>
+                    <div class="result-actions">
+                        <button class="contact-btn" onclick="contactRoommate('Emma', 'Recent Graduate', 'Any Area', '5000-7000')">📞 Call Emma</button>
+                        <button class="contact-btn secondary" onclick="messageRoommate('Emma', 'Recent Graduate', 'Any Area', '5000-7000')">💬 Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="listings-section" id="myPostsSection" style="display:none;">
+            <div class="section-header">
+                <h2 class="section-title">My Room Posts</h2>
+                <button class="view-all-btn" onclick="viewAllMyPosts()">View All</button>
+            </div>
+            <div class="listings-grid" id="myPostsGrid">
+                <!-- My posts will be populated here -->
+            </div>
+        </div>
+    </div>
+
+  <footer class="footer">
+    <h2>Roomify.</h2>
+    <p>Find your perfect roommate and room easily.</p>
+
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://shuvodas.netlify.app/">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">🐦</a>
+      <a href="#">📸</a>
+    </div>
+
+    <p>&copy; 2025 Roomify By Shuvo. All rights reserved.</p>
+  </footer>
+    <script>
+        // DOM elements
+        const divisionSelect = document.getElementById('division');
+        const areaSelect = document.getElementById('area');
+        const findRoomForm = document.getElementById('findRoomForm');
+        const searchResults = document.getElementById('searchResults');
+
+        // Area data for each division
+        const areaData = {
+            dhaka: [
+                'Dhanmondi', 'Banani', 'Gulshan', 'Mirpur', 'Old Dhaka', 
+                'Uttara', 'Mohammadpur', 'Lalmatia', 'Shahbagh', 'Ramna'
+            ],
+            chattogram: [
+                'Agrabad', 'Nasirabad', 'Halishahar', 'Patenga', 'Foy\'s Lake',
+                'Pahartali', 'Chandgaon', 'Bakalia', 'Double Mooring', 'Kotwali'
+            ],
+            sylhet: [
+                'Zindabazar', 'Bondor', 'Subhanighat', 'Tilagor', 'Mirabazar',
+                'Airport Road', 'Zakigonj', 'Beanibazar', 'Golapgonj', 'Kanaighat'
+            ],
+            rajshahi: [
+                'Shaheb Bazar', 'Kazla', 'Motihar', 'Alupotti', 'Binodpur',
+                'Katakhali', 'Godagari', 'Durgapur', 'Bagha', 'Charghat'
+            ],
+            khulna: [
+                'Khalishpur', 'Boyra', 'Sonadanga', 'Fulbarigate', 'Khalishpur',
+                'Daulatpur', 'Aranghata', 'Phultala', 'Dumuria', 'Batiaghata'
+            ],
+            barishal: [
+                'Sadar Road', 'Chandpura', 'Kashipur', 'Rupatali', 'Nathullabad',
+                'Bakerganj', 'Gournadi', 'Agailjhara', 'Babuganj', 'Banaripara'
+            ],
+            rangpur: [
+                'Station Road', 'College Road', 'Medical Road', 'Kachari Bazar',
+                'Tampatty', 'Mithapukur', 'Gangachara', 'Kaunia', 'Pirgachha', 'Pirganj'
+            ],
+            mymensingh: [
+                'Notun Bazar', 'Chorpara', 'Shambhuganj', 'Biddyaganj', 'Kewatkhali',
+                'Trishal', 'Gafargaon', 'Ishwarganj', 'Nandail', 'Gouripur'
+            ]
+        };
+
+        // Mock room data
+        let mockRooms = [
+            { name: 'Cozy Studio Apartment', area: 'Dhanmondi', price: 25000, type: 'Studio' },
+            { name: 'Modern 2BR Flat', area: 'Gulshan', price: 45000, type: '2 Bedroom' },
+            { name: 'Budget Single Room', area: 'Mirpur', price: 12000, type: 'Single Room' },
+            { name: 'Luxury Penthouse', area: 'Banani', price: 80000, type: 'Penthouse' },
+            { name: 'Family Apartment', area: 'Uttara', price: 35000, type: '3 Bedroom' },
+            { name: 'Student Hostel Room', area: 'Mohammadpur', price: 8000, type: 'Hostel' },
+            { name: 'Shared Flat', area: 'Lalmatia', price: 18000, type: 'Shared' },
+            { name: 'Executive Suite', area: 'Gulshan', price: 60000, type: 'Suite' }
+        ];
+        let myRooms = [];
+
+        // Update area dropdown when division changes
+        divisionSelect.addEventListener('change', function() {
+            const selectedDivision = this.value;
+            areaSelect.innerHTML = '<option value="">Choose an area...</option>';
+            areaSelect.disabled = !selectedDivision;
+
+            if (selectedDivision && areaData[selectedDivision]) {
+                areaData[selectedDivision].forEach(area => {
+                    const option = document.createElement('option');
+                    option.value = area.toLowerCase();
+                    option.textContent = area;
+                    areaSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Handle form submission
+        findRoomForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const division = divisionSelect.value;
+            const area = areaSelect.value;
+
+            if (!division || !area) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Simulate search delay
+            setTimeout(() => {
+                performSearch(area);
+            }, 1000);
+        });
+
+        function performSearch(area) {
+            // Get posted rooms from localStorage
+            const postedRooms = JSON.parse(localStorage.getItem('postedRooms') || '[]');
+            // Combine mockRooms and postedRooms
+            const allRooms = [...mockRooms, ...postedRooms];
+
+            // Compare area in lowercase for both sides
+            const filteredRooms = allRooms.filter(room =>
+                room.area.toLowerCase() === area.toLowerCase()
+            );
+
+            if (filteredRooms.length > 0) {
+                searchResults.innerHTML = `
+                    <h3 class="results-title">Available Rooms</h3>
+                    <div class="results-grid"></div>
+                `;
+                const resultsGrid = searchResults.querySelector('.results-grid');
+                filteredRooms.forEach(room => {
+                    resultsGrid.innerHTML += `
+                        <div class="listing-card">
+                            <div class="listing-image">🏠</div>
+                            <h3 class="listing-title">${room.roomTitle || room.name}</h3>
+                            <p class="listing-location">📍 ${room.area}, ${room.division || 'Dhaka'}</p>
+                            <div class="result-actions">
+                                <button class="contact-btn" onclick="contactOwner('${room.contactName || ''}', '${room.contactPhone || ''}')">📞 Call Owner</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.innerHTML = '<p>No rooms found in this area. Try a different area.</p>';
+                searchResults.style.display = 'block';
+            }
+        }
+
+        // Helper functions for description and tags
+        function getRoomDescription(room) {
+            switch (room.name) {
+                case 'Cozy Studio Apartment':
+                    return 'Furnished room in a quiet apartment. Looking for a clean, respectful roommate. Utilities included.';
+                case 'Modern 2BR Flat':
+                    return 'Spacious 2 bedroom flat with modern amenities. Ideal for families or professionals.';
+                case 'Budget Single Room':
+                    return 'Private room with attached bathroom. Looking for a working professional. Security deposit required.';
+                case 'Luxury Penthouse':
+                    return 'Luxury penthouse with rooftop access and city views. Premium facilities included.';
+                case 'Family Apartment':
+                    return '3 bedroom apartment suitable for families. Close to schools and parks.';
+                case 'Student Hostel Room':
+                    return 'Affordable hostel room for students. Includes shared kitchen and study area.';
+                case 'Shared Flat':
+                    return 'Shared flat with 2 roommates. Friendly environment and easy access to transport.';
+                case 'Executive Suite':
+                    return 'Executive suite for professionals. Includes gym and pool access.';
+                default:
+                    return '';
+            }
+        }
+
+        function getRoomTags(room) {
+            switch (room.name) {
+                case 'Cozy Studio Apartment':
+                    return ['Furnished', 'Utilities Included', 'Quiet Area'];
+                case 'Modern 2BR Flat':
+                    return ['2 Bedroom', 'Modern', 'Family Friendly'];
+                case 'Budget Single Room':
+                    return ['Private Room', 'Attached Bath', 'Professional'];
+                case 'Luxury Penthouse':
+                    return ['Penthouse', 'Luxury', 'Rooftop'];
+                case 'Family Apartment':
+                    return ['3 Bedroom', 'Family', 'Near Parks'];
+                case 'Student Hostel Room':
+                    return ['Hostel', 'Student', 'Shared Kitchen'];
+                case 'Shared Flat':
+                    return ['Shared', 'Friendly', 'Transport Nearby'];
+                case 'Executive Suite':
+                    return ['Suite', 'Gym', 'Pool'];
+                default:
+                    return [];
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        function showPostRoom() {
+            window.location.href = 'post-room.html';
+        }
+
+        function showMyPosts() {
+            // Hide other main sections
+            document.querySelector('.find-room-section').style.display = 'none';
+            document.querySelectorAll('.listings-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show My Posts section
+            document.getElementById('myPostsSection').style.display = 'block';
+            renderMyPosts();
+        }
+
+        function showDashboard() {
+            document.querySelector('.find-room-section').style.display = 'block';
+            document.querySelectorAll('.listings-section').forEach(section => {
+                section.style.display = 'block';
+            });
+            document.getElementById('myPostsSection').style.display = 'none';
+        }
+
+        function renderMyPosts() {
+            const myPostsGrid = document.getElementById('myPostsGrid');
+            if (!myPostsGrid) return;
+            myPostsGrid.innerHTML = '';
+
+            // Get posted rooms from localStorage
+            const postedRooms = JSON.parse(localStorage.getItem('postedRooms') || '[]');
+
+            postedRooms.forEach((room, idx) => {
+                myPostsGrid.innerHTML += `
+                    <div class="listing-card">
+                        <div class="listing-image">🏠</div>
+                        <h3 class="listing-title">${room.roomTitle || 'Room'}</h3>
+                        <p class="listing-location">📍 ${room.area}, ${room.division || 'Dhaka'}</p>
+                        <p class="listing-price">${room.rent ? '৳' + room.rent + '/month' : ''}</p>
+                        <div class="result-actions">
+                            <button class="contact-btn" onclick="contactOwner('${room.contactName || ''}', '${room.contactPhone || ''}')">📞 Call Owner</button>
+                            <button class="contact-btn secondary" onclick="deleteMyPost(${idx})">🗑 Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Delete post by index and refresh list
+        function deleteMyPost(idx) {
+            if (confirm('Are you sure you want to delete this post?')) {
+                const postedRooms = JSON.parse(localStorage.getItem('postedRooms') || '[]');
+                postedRooms.splice(idx, 1);
+                localStorage.setItem('postedRooms', JSON.stringify(postedRooms));
+                renderMyPosts();
+                renderAvailableRooms();
+            }
+        }
+
+        function showMessages() {
+            alert('Messages feature coming soon! This would show your conversation history with potential roommates and room owners.');
+        }
+
+        function showSupport() {
+            alert('Help & Support feature coming soon! This would provide help with room sharing and roommate finding.');
+        }
+
+        function contactOwner(roomName, area, price) {
+            // Mock phone number - in app this would come from database
+            const mockPhone = '+880 1' + Math.floor(Math.random() * 90000000 + 10000000);
+            const message = `Contacting owner for: ${roomName}\nLocation: ${area}\nPrice: ৳${price.toLocaleString()}/month\nPhone: ${mockPhone}`;
+            
+            if (confirm(message + '\n\nWould you like to call this number?')) {
+                // In a real app, this would initiate a phone call
+                alert('Calling ' + mockPhone + '...\n\nNote: This is a demo. In a real app, this would connect the call.');
+            }
+        }
+
+        function messageOwner(roomName, area, price) {
+            const mockPhone = '+880 1' + Math.floor(Math.random() * 90000000 + 10000000);
+            const message = `Messaging owner for: ${roomName}\nLocation: ${area}\nPrice: ৳${price.toLocaleString()}/month\nPhone: ${mockPhone}`;
+            
+            if (confirm(message + '\n\nWould you like to send a message?')) {
+                // In a real app, this would open a messaging interface
+                alert('Opening messaging app...\n\nNote: This is a demo. In a real app, this would open your preferred messaging app.');
+            }
+        }
+
+        function contactRoommate(name, occupation, lookingIn, budget) {
+            // Mock phone number - in real app this would come from database
+            const mockPhone = '+880 1' + Math.floor(Math.random() * 90000000 + 10000000);
+            
+            if (confirm(message + '\n\nWould you like to call this number?')) {
+                // In a real app, this would initiate a phone call
+                alert('Calling ' + mockPhone + '...\n\nNote: This is a demo. In a real app, this would connect the call.');
+            }
+        }
+
+        function messageRoommate(name, occupation, lookingIn, budget) {
+            const mockPhone = '+880 1' + Math.floor(Math.random() * 90000000 + 10000000);
+            const message = `Messaging roommate: ${name}\nOccupation: ${occupation}\nLooking in: ${lookingIn}\nBudget: ৳${budget}/month\nPhone: ${mockPhone}`;
+            
+            if (confirm(message + '\n\nWould you like to send a message?')) {
+                // In a real app, this would open a messaging interface
+                alert('Opening messaging app...\n\nNote: This is a demo. In a real app, this would open your preferred messaging app.');
+            }
+        }
+
+        // Function to post a new room
+        function postRoom(roomData) {
+            myRooms.push(roomData);
+            mockRooms.push(roomData);
+            renderMyPosts();
+            renderAvailableRooms();
+        }
+
+        // Render My Posts section
+        function renderMyPosts() {
+            const myPostsGrid = document.getElementById('myPostsGrid');
+            if (!myPostsGrid) return;
+            myPostsGrid.innerHTML = '';
+
+            // Get posted rooms from localStorage
+            const postedRooms = JSON.parse(localStorage.getItem('postedRooms') || '[]');
+
+            postedRooms.forEach((room, idx) => {
+                myPostsGrid.innerHTML += `
+                    <div class="listing-card">
+                        <div class="listing-image">🏠</div>
+                        <h3 class="listing-title">${room.roomTitle || 'Room'}</h3>
+                        <p class="listing-location">📍 ${room.area}, ${room.division || 'Dhaka'}</p>
+                        <p class="listing-price">${room.rent ? '৳' + room.rent + '/month' : ''}</p>
+                        <div class="result-actions">
+                            <button class="contact-btn" onclick="contactOwner('${room.contactName || ''}', '${room.contactPhone || ''}')">📞 Call Owner</button>
+                            <button class="contact-btn secondary" onclick="deleteMyPost(${idx})">🗑 Delete</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Render Available Rooms section
+        function renderAvailableRooms() {
+            const listingsGrid = document.querySelector('.listings-grid');
+            if (!listingsGrid) return;
+            listingsGrid.innerHTML = '';
+
+            // Get posted rooms from localStorage
+            const postedRooms = JSON.parse(localStorage.getItem('postedRooms') || '[]');
+
+            // Combine mockRooms and postedRooms
+            const allRooms = [...mockRooms, ...postedRooms];
+
+            allRooms.forEach(room => {
+                listingsGrid.innerHTML += `
+                    <div class="listing-card">
+                        <div class="listing-image">🏠</div>
+                        <h3 class="listing-title">${room.roomTitle || room.name}</h3>
+                        <p class="listing-location">📍 ${room.area}, ${room.division || 'Dhaka'}</p>
+                        <p class="listing-price">${room.rent ? '৳' + room.rent + '/month' : (room.price ? '৳' + room.price + '/month' : '')}</p>
+                        <div class="result-actions">
+                            <button class="contact-btn" onclick="contactOwner('${room.contactName || ''}', '${room.contactPhone || ''}')">📞 Call Owner</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Call these functions after posting a room or on page load
+        renderAvailableRooms();
+        renderMyPosts();
+
+        document.querySelector('.navbar__toggle').addEventListener('click', function() {
+    document.querySelector('.navbar__menu').classList.toggle('active');
+});
+
+// Newsletter form submission
+document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = this.querySelector('.email-input').value;
+    if (email) {
+        // Simulate subscription
+        const btn = this.querySelector('.subscribe-btn');
+        const originalText = btn.textContent;
+        btn.textContent = 'Subscribed! ✓';
+        btn.style.background = 'linear-gradient(45deg, #10b981, #059669)';
+        
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = 'linear-gradient(45deg, #3b82f6, #8b5cf6)';
+            this.querySelector('.email-input').value = '';
+        }, 2000);
+    }
+});
+
+// Add intersection observer for animations
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+        }
+    });
+}, observerOptions);
+
+// Observe footer sections
+document.querySelectorAll('.footer-section, .footer-brand').forEach(el => {
+    observer.observe(el);
+});
+</script>
+</body>
+</html>
